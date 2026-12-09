@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Lets a bare `pytest -q` import `jobfeed` from the repo root.
+pythonpath = ["."]
+testpaths = ["tests"]

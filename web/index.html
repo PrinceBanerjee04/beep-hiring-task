@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fresher Jobs: entry-level openings across India</title>
+  <meta name="description" content="Fresher and internship openings, cleaned and deduplicated. Filter by city and search by role or company.">
+  <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d9480f'/><text x='16' y='22' font-family='system-ui' font-size='17' font-weight='700' fill='white' text-anchor='middle'>F</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+
+  <header class="top">
+    <div class="wrap">
+      <h1>Fresher <span>Jobs</span></h1>
+      <p class="sub">Entry-level and internship openings. Duplicates removed, newest first.</p>
+
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q" class="visually-hidden">Search by role or company</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search role or company" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      </form>
+    </div>
+
+    <nav class="cities" aria-label="Filter by city">
+      <div class="wrap chips" id="cities"></div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="results" tabindex="-1">
+    <p class="count" id="count" aria-live="polite">Loading jobs…</p>
+    <ol class="list" id="list"></ol>
+
+    <div class="empty" id="empty" hidden>
+      <p><strong>No openings match.</strong><br>Try another city or a shorter search.</p>
+      <button type="button" id="reset">Clear filters</button>
+    </div>
+  </main>
+
+  <footer class="wrap foot">Data: <code>data/jobs.json</code>, cleaned by <code>jobfeed.feed.search()</code>.</footer>
+</body>
+</html>

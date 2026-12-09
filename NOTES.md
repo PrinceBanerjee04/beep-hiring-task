@@ -1,0 +1,9 @@
+# Notes
+
+- **Broke:** `min_years` took the *last* number, so "0-2 yrs" was read as 2 and "1-3 years" as 3, and those freshers were dropped. `CITY_ALIASES` was looked up case-sensitively, so "Bangalore" and "PUNE" weren't normalized. `dedupe` compared raw strings and URLs, so the 25 reposts (J301–J325, with a different title case or `?utm_source=feed`) were kept.
+- **Hidden bug:** deduping on company+title+city alone merges 56 groups of *different* posts. Because `fresher_feed` dedupes before filtering, an earlier senior post with the same key silently removed a later fresher post.
+- **Changed:** `min_years` now uses `min()`, and city lookup is case- and whitespace-insensitive. `dedupe` keys on company+title+normalized city plus a canonical URL (tracking params removed), so 325 → 300 and only real reposts go. The fresher feed is 206 jobs.
+- **Added:** `search(jobs, city, role_contains, fresher_only)` sorts newest first and matches cities through their aliases. `load()` now resolves its path from the package and reads UTF-8. `pyproject.toml` lets a bare `pytest -q` import `jobfeed`. 9 new tests (12 total).
+- **Frontend:** `web/` is a static page with no framework and no build step. `python -m jobfeed.export` writes `web/feed.json` from `search()`, so the cleaning rules exist only in Python, and a test fails if `feed.json` goes stale. City chips and search sync to `?city=&q=`, the same shape as the backend API.
+- **Threw away:** the nested `job-feed-starter/` folder, a byte-identical copy that broke pytest collection (two `test_feed.py` modules). Also the idea of deduping on URL alone or on company+title+city alone: each is wrong on its own.
+- **Data quirk kept as-is:** some titles disagree with their experience field (e.g. "Senior Software Engineer" listed as "Internship"). I filtered on the experience field, as specified.
